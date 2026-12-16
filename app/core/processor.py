@@ -28,9 +28,9 @@ from core.utils.progress_tracker import ProgressTracker, performance_metrics
 
 logger = setup_logging()
 
-MAX_FIRST_PREVIEW_ROWS = 3
-MAX_LAST_PREVIEW_ROWS = 3
-MINIMUM_ROWS = 6
+MAX_FIRST_PREVIEW_ROWS = 5
+MAX_LAST_PREVIEW_ROWS = 5
+MINIMUM_ROWS = 11
 
 
 def process_data(file: str, datakey: str, input_cols: str, tracker: ProgressTracker, output_dir: str) -> dict[str, Any]:
@@ -140,7 +140,7 @@ def process_data(file: str, datakey: str, input_cols: str, tracker: ProgressTrac
     )
 
     json_output['preview'] = (
-        df.head(MAX_FIRST_PREVIEW_ROWS).to_dicts()
+        df.to_dicts()
         if df.height < MINIMUM_ROWS
         else df.head(MAX_FIRST_PREVIEW_ROWS).to_dicts() + df.tail(MAX_LAST_PREVIEW_ROWS).to_dicts()
     )
